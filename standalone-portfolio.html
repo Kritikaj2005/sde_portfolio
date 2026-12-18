@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kritika Jain | AI Systems & Full-Stack Engineer | IIT Jodhpur</title>
+  <meta name="description" content="Portfolio of Kritika Jain - Software Development Engineer, AI Systems & Signal Processing Researcher at IIT Jodhpur. Incoming SDE Intern @ BNY." />
+  
+  <!-- Google Fonts: Space Grotesk, JetBrains Mono, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+              glow: '#00f2fe',
+            },
+            neon: {
+              purple: '#a855f7',
+              pink: '#ec4899',
+              emerald: '#10b981',
+              blue: '#3b82f6',
+            },
+            dark: {
+              bg: '#030712',
+              card: 'rgba(15, 23, 42, 0.75)',
+              border: 'rgba(255, 255, 255, 0.08)',
+              glass: 'rgba(17, 24, 39, 0.6)',
+            }
+          },
+          animation: {
+            'glow-pulse': 'glow 3s ease-in-out infinite alternate',
+            'float': 'float 6s ease-in-out infinite',
+            'scanline': 'scanline 8s linear infinite',
+            'radar-spin': 'spin 12s linear infinite',
+            'marquee': 'marquee 25s linear infinite',
+          },
+          keyframes: {
+            glow: {
+              '0%': { boxShadow: '0 0 15px rgba(6, 182, 212, 0.2)' },
+              '100%': { boxShadow: '0 0 35px rgba(168, 85, 247, 0.4)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            scanline: {
+              '0%': { transform: 'translateY(-100%)' },
+              '100%': { transform: 'translateY(1000%)' },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom futuristic scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030712;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(6, 182, 212, 0.4);
+      box-shadow: 0 12px 40px -10px rgba(6, 182, 212, 0.25);
+      transform: translateY(-3px);
+    }
+    .text-glow {
+      text-shadow: 0 0 20px rgba(6, 182, 212, 0.6);
+    }
+    .cyber-gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .grid-bg {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    .radial-glow {
+      background: radial-gradient(circle at 50% 30%, rgba(6, 182, 212, 0.15) 0%, rgba(168, 85, 247, 0.08) 45%, transparent 70%);
+    }
+    #cursor-glow {
+      pointer-events: none;
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.07) 0%, rgba(168, 85, 247, 0.04) 40%, transparent 70%);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: width 0.3s, height 0.3s;
+    }
+  </style>
+</head>
+<body class="bg-[#030712] text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden relative">
+
+  <!-- Interactive Cursor Spotlight -->
+  <div id="cursor-glow"></div>
+
+  <!-- Background Interactive Particles Canvas -->
+  <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Ambient Grid Overlay -->
+  <div class="fixed inset-0 grid-bg pointer-events-none z-0 opacity-80"></div>
+  <div class="fixed inset-0 radial-glow pointer-events-none z-0"></div>
+
+  <!-- Sound Controller & HUD Controls Fixed Bar -->
+  <div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+    <!-- Sound FX Toggle Button -->
+    <button id="sound-toggle-btn" class="glass-card px-3.5 py-2.5 rounded-full flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-cyan-400 border border-slate-700/60 hover:border-cyan-500/50 shadow-lg transition-all duration-300 group" title="Toggle UI Sound FX">
+      <span class="relative flex h-2 w-2">
+        <span id="sound-indicator-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+        <span id="sound-indicator-dot" class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+      </span>
+      <i data-lucide="volume-2" id="sound-icon" class="w-4 h-4 text-cyan-400"></i>
+      <span id="sound-text" class="hidden sm:inline">SFX: ON</span>
+    </button>
+
+    <!-- Quick Terminal Launcher Button -->
+    <button id="terminal-fab-btn" class="glass-card p-3 rounded-full text-slate-300 hover:text-purple-400 border border-slate-700/60 hover:border-purple-500/50 shadow-lg hover:shadow-purple-500/20 transition-all duration-300" title="Open Interactive Terminal (Press ~ or /)">
+      <i data-lucide="terminal" class="w-5 h-5 text-purple-400"></i>
+    </button>
+
+    <!-- Back to Top Button -->
+    <a href="#hero" class="glass-card p-3 rounded-full text-slate-400 hover:text-cyan-400 border border-slate-700/60 hover:border-cyan-500/50 shadow-lg transition-all duration-300">
+      <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </a>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#030712]/70 border-b border-white/[0.06] transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="relative w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 p-[1.5px] shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-500/40 transition-all">
+            <div class="w-full h-full bg-[#070d1d] rounded-[10px] flex items-center justify-center">
+              <span class="font-mono font-bold text-cyan-400 text-sm tracking-wider">KJ</span>
+            </div>
+          </div>
+          <div>
+            <div class="font-display font-bold text-base text-white tracking-tight flex items-center gap-1.5">
+              <span>Kritika Jain</span>
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+            </div>
+            <div class="text-[10px] font-mono text-slate-400 tracking-wider">IIT JODHPUR • EE</div>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-1 lg:space-x-2 font-mono text-xs">
+          <a href="#experience" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/[0.04] transition">
+            <span class="text-cyan-500 font-bold mr-1">01.</span>Experience
+          </a>
+          <a href="#demos" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/[0.04] transition">
+            <span class="text-cyan-500 font-bold mr-1">02.</span>Live Tech Lab
+          </a>
+          <a href="#projects" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/[0.04] transition">
+            <span class="text-cyan-500 font-bold mr-1">03.</span>Projects
+          </a>
+          <a href="#skills" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/[0.04] transition">
+            <span class="text-cyan-500 font-bold mr-1">04.</span>Skills
+          </a>
+          <a href="#leadership" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/[0.04] transition">
+            <span class="text-cyan-500 font-bold mr-1">05.</span>Leadership
+          </a>
+          <a href="#contact" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-white/[0.04] transition">
+            <span class="text-cyan-500 font-bold mr-1">06.</span>Contact
+          </a>
+        </div>
+
+        <!-- Action CTA buttons -->
+        <div class="hidden sm:flex items-center gap-2.5">
+          <button id="nav-terminal-btn" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700/70 text-slate-300 hover:border-purple-500/50 hover:text-purple-300 font-mono text-xs flex items-center gap-1.5 transition shadow-sm">
+            <i data-lucide="terminal" class="w-3.5 h-3.5 text-purple-400"></i>
+            <span>CLI</span>
+            <kbd class="text-[10px] bg-slate-800 px-1 py-0.5 rounded border border-slate-700 text-slate-400">~/</kbd>
+          </button>
+
+          <a href="mailto:kriti202jain@gmail.com?subject=Resume%20Request%20-%20Kritika%20Jain" class="relative group overflow-hidden rounded-lg p-[1px] font-mono text-xs font-medium">
+            <span class="absolute inset-0 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-lg group-hover:opacity-100 transition duration-300"></span>
+            <span class="relative px-3.5 py-1.5 rounded-[7px] bg-[#070e1e] flex items-center gap-1.5 text-white transition group-hover:bg-transparent">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span>Get Resume</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-800 bg-[#070e1e]/95 backdrop-blur-2xl px-4 pt-3 pb-5 space-y-2 font-mono text-sm">
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-md text-slate-300 hover:bg-slate-800/80 hover:text-cyan-400">01. Experience</a>
+      <a href="#demos" class="mobile-nav-link block px-3 py-2 rounded-md text-slate-300 hover:bg-slate-800/80 hover:text-cyan-400">02. Live Tech Lab</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-md text-slate-300 hover:bg-slate-800/80 hover:text-cyan-400">03. Projects</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-md text-slate-300 hover:bg-slate-800/80 hover:text-cyan-400">04. Skills</a>
+      <a href="#leadership" class="mobile-nav-link block px-3 py-2 rounded-md text-slate-300 hover:bg-slate-800/80 hover:text-cyan-400">05. Leadership & Coursework</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-md text-slate-300 hover:bg-slate-800/80 hover:text-cyan-400">06. Contact</a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-28 sm:space-y-36 pt-8 pb-24">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="min-h-[85vh] flex flex-col justify-center pt-8 pb-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Hero Text & Bio -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Holographic Status Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card border-cyan-500/30 text-xs font-mono text-cyan-300">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span class="tracking-wide">INCOMING SDE INTERN @ BNY • SUMMER 2026</span>
+          </div>
+
+          <!-- Headline -->
+          <div class="space-y-3">
+            <h2 class="text-sm sm:text-base font-mono font-medium text-slate-400">
+              Hello world, I'm
+            </h2>
+            <h1 class="text-4xl sm:text-6xl xl:text-7xl font-display font-extrabold tracking-tight text-white leading-tight">
+              Kritika <span class="cyber-gradient-text">Jain</span>
+            </h1>
+            <div class="flex items-center gap-2 text-xl sm:text-2xl lg:text-3xl font-display font-bold text-slate-300 min-h-[40px]">
+              <span>Architecting</span>
+              <span id="typewriter-text" class="text-cyan-400 border-r-2 border-cyan-400 pr-1 animate-pulse">Autonomous AI Systems</span>
+            </div>
+          </div>
+
+          <!-- Intro Paragraph -->
+          <p class="text-slate-400 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl font-sans">
+            Electrical Engineering undergraduate at <span class="text-slate-200 font-semibold">IIT Jodhpur</span>. Specializing in <span class="text-cyan-300 font-medium">Autonomous Self-Healing Platforms</span>, <span class="text-purple-300 font-medium">Distributed Backend Systems</span>, and <span class="text-emerald-300 font-medium">Audio Signal Processing & ML</span>.
+          </p>
+
+          <!-- Tech Tag Cloud -->
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Java 21 & Spring Boot
+            </span>
+            <span class="px-2.5 py-1 rounded-md bg-purple-950/60 border border-purple-500/30 text-purple-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> LangChain4j & ML
+            </span>
+            <span class="px-2.5 py-1 rounded-md bg-blue-950/60 border border-blue-500/30 text-blue-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="layers" class="w-3.5 h-3.5"></i> React • TypeScript • FastAPI
+            </span>
+            <span class="px-2.5 py-1 rounded-md bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="waves" class="w-3.5 h-3.5"></i> Signal Processing & FastICA
+            </span>
+          </div>
+
+          <!-- Hero Action Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-4">
+            <a href="#demos" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-mono font-medium text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02] transition">
+              <i data-lucide="play" class="w-4 h-4 fill-white"></i>
+              <span>Launch Interactive Lab</span>
+            </a>
+
+            <a href="#experience" class="px-6 py-3 rounded-xl glass-card text-slate-200 hover:text-cyan-400 font-mono font-medium text-xs sm:text-sm flex items-center gap-2 border border-slate-700/80 hover:border-cyan-500/50 hover:bg-slate-800/60 transition">
+              <i data-lucide="briefcase" class="w-4 h-4 text-cyan-400"></i>
+              <span>View Experience</span>
+            </a>
+
+            <button id="hero-terminal-trigger" class="px-4 py-3 rounded-xl glass-card text-purple-300 hover:text-purple-200 font-mono text-xs sm:text-sm flex items-center gap-2 border border-purple-500/30 hover:border-purple-400 transition" title="Open Interactive CLI Terminal">
+              <i data-lucide="terminal" class="w-4 h-4 text-purple-400"></i>
+              <span class="hidden sm:inline">Launch CLI</span>
+            </button>
+          </div>
+
+          <!-- Social Quick Links -->
+          <div class="flex items-center gap-5 pt-4 text-slate-400">
+            <span class="text-xs font-mono text-slate-500">CONNECT:</span>
+            <a href="https://github.com/Kritikaj2005" target="_blank" rel="noopener" class="hover:text-cyan-400 hover:scale-110 transition" title="GitHub / Kritikaj2005">
+              <i data-lucide="github" class="w-5 h-5"></i>
+            </a>
+            <a href="https://linkedin.com/in/kritika-jain" target="_blank" rel="noopener" class="hover:text-cyan-400 hover:scale-110 transition" title="LinkedIn / kritika-jain">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </a>
+            <a href="mailto:kriti202jain@gmail.com" class="hover:text-cyan-400 hover:scale-110 transition" title="Email: kriti202jain@gmail.com">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right Hero Interactive Bento Card -->
+        <div class="lg:col-span-5">
+          <div class="relative group">
+            <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-500 via-purple-500 to-emerald-500 opacity-30 group-hover:opacity-60 blur-xl transition duration-700"></div>
+
+            <div class="relative glass-card rounded-2xl p-6 border border-white/10 space-y-5">
+              
+              <!-- System Monitor Header -->
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                  <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                  <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                  <span class="text-xs font-mono text-slate-400 ml-2">sys-node://iitj-kritika-core</span>
+                </div>
+                <span class="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">ONLINE • 99.9%</span>
+              </div>
+
+              <!-- Quick Metrics Grid (Focus on Engineering Domains) -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
+                  <div class="text-[11px] font-mono text-slate-400">INSTITUTION</div>
+                  <div class="text-base font-display font-bold text-white mt-1">IIT Jodhpur</div>
+                  <div class="text-[11px] font-mono text-cyan-400 mt-0.5">B.Tech EE (2023–27)</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
+                  <div class="text-[11px] font-mono text-slate-400">SPECIALIZATION</div>
+                  <div class="text-base font-display font-bold text-emerald-400 mt-1">AI Systems & ML</div>
+                  <div class="text-[11px] font-mono text-slate-400 mt-0.5">Autonomous RCA • Signal Processing</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
+                  <div class="text-[11px] font-mono text-slate-400">SUMMER INTERN</div>
+                  <div class="text-base font-display font-bold text-purple-400 mt-1">BNY (SDE Intern)</div>
+                  <div class="text-[11px] font-mono text-slate-400 mt-0.5">Summer 2026</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
+                  <div class="text-[11px] font-mono text-slate-400">PREVIOUS INTERN</div>
+                  <div class="text-base font-display font-bold text-blue-400 mt-1">Digital Alpha</div>
+                  <div class="text-[11px] font-mono text-slate-400 mt-0.5">Full Stack (Aug-Dec 2025)</div>
+                </div>
+              </div>
+
+              <!-- Mini Live AI Incident Log Simulation -->
+              <div class="p-3.5 rounded-xl bg-[#020617] border border-cyan-500/20 font-mono text-xs space-y-2">
+                <div class="flex items-center justify-between text-[11px] text-slate-400">
+                  <span class="flex items-center gap-1.5 text-cyan-300">
+                    <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                    AI Autonomous Diagnostics Engine
+                  </span>
+                  <span class="text-emerald-400 font-bold">ACTIVE</span>
+                </div>
+
+                <div class="space-y-1 text-[11px] bg-slate-950 p-2.5 rounded-lg border border-slate-900 text-slate-300">
+                  <div class="text-slate-500">> Initiating multi-stage ML pipeline...</div>
+                  <div class="text-cyan-400">> Semantic log analysis: [LangChain4j + ES]</div>
+                  <div class="text-purple-400">> Root Cause: Isolated cascading deadlock</div>
+                  <div class="text-emerald-400 font-semibold flex items-center gap-1">
+                    <span>✓ Auto-Fix Confidence: 97.4% (Threshold >95%)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Open Source & Leadership Pill -->
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1 pt-1">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="users" class="w-3.5 h-3.5 text-cyan-400"></i>
+                  DevlUp Labs Core • Prometeo Web Head
+                </span>
+                <span class="text-cyan-400 hover:underline cursor-pointer" onclick="document.querySelector('#leadership').scrollIntoView({behavior: 'smooth'})">View all &rarr;</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE SECTION ==================== -->
+    <section id="experience" class="space-y-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800/80 pb-6">
+        <div>
+          <div class="text-xs font-mono font-bold text-cyan-400 tracking-wider">01 // INDUSTRIAL EXPERIENCE</div>
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white mt-1">Engineering Impact</h2>
+        </div>
+        <p class="text-sm font-mono text-slate-400 max-w-md">
+          Designing production-scale distributed platforms, AI self-healing workflows, and full-stack enterprise integrations.
+        </p>
+      </div>
+
+      <div class="space-y-8">
+
+        <!-- CARD 1: BNY -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 glass-card-hover transition-all duration-300">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6 border-b border-slate-800">
+            <div>
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="text-2xl font-display font-bold text-white">Software Development Engineer Intern</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-purple-950/80 text-purple-300 border border-purple-500/40 text-xs font-mono font-medium">UPCOMING</span>
+              </div>
+              <div class="text-lg font-display font-semibold text-cyan-400 mt-1 flex items-center gap-2">
+                <span>BNY (Bank of New York Mellon)</span>
+                <span class="text-xs font-mono text-slate-400">• Summer Intern 2026</span>
+              </div>
+            </div>
+            <div class="text-xs font-mono text-slate-400 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-800 self-start">
+              MAY 2026 – JULY 2026
+            </div>
+          </div>
+
+          <ul class="mt-6 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+            <li class="flex items-start gap-3">
+              <div class="mt-1.5 p-1 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shrink-0">
+                <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+              </div>
+              <span>
+                <strong class="text-white">AI-Powered Autonomous Self-Healing Platform:</strong> Developed an end-to-end intelligent recovery architecture capable of real-time error detection, automated root-cause analysis (RCA), and self-healing across distributed production microservices.
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="mt-1.5 p-1 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20 shrink-0">
+                <i data-lucide="git-merge" class="w-3.5 h-3.5"></i>
+              </div>
+              <span>
+                <strong class="text-white">Multi-Stage ML Pipeline Inference:</strong> Engineered semantic log analysis with failure correlation, automated fix execution, and cascading fault isolation algorithms to accelerate incident diagnosis and mean time to resolution (MTTR).
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="mt-1.5 p-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              </div>
+              <span>
+                <strong class="text-white">Automated Remediation & Governance:</strong> Built OAuth2 secured workflows with a Maker-Checker approval model and interactive ops dashboard for incident monitoring, enforcing a strict 95% confidence threshold prior to production execution.
+              </span>
+            </li>
+          </ul>
+
+          <div class="mt-6 pt-5 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono text-slate-400 mr-2">TECH STACK:</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-cyan-300 text-xs font-mono">Java 21</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-cyan-300 text-xs font-mono">Spring Boot</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-purple-300 text-xs font-mono">LangChain4j</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-purple-300 text-xs font-mono">Elasticsearch</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 text-xs font-mono">Oracle DB</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 text-xs font-mono">Angular</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 text-xs font-mono">OAuth2</span>
+          </div>
+        </div>
+
+        <!-- CARD 2: DIGITAL ALPHA PLATFORMS -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 glass-card-hover transition-all duration-300">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6 border-b border-slate-800">
+            <div>
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="text-2xl font-display font-bold text-white">Full Stack Engineer Intern</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-950/80 text-blue-300 border border-blue-500/40 text-xs font-mono font-medium">REMOTE</span>
+              </div>
+              <div class="text-lg font-display font-semibold text-cyan-400 mt-1 flex items-center gap-2">
+                <span>Digital Alpha Platforms</span>
+                <span class="text-xs font-mono text-slate-400">• Complisun Core Platform</span>
+              </div>
+            </div>
+            <div class="text-xs font-mono text-slate-400 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-800 self-start">
+              AUGUST 2025 – DECEMBER 2025
+            </div>
+          </div>
+
+          <ul class="mt-6 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+            <li class="flex items-start gap-3">
+              <div class="mt-1.5 p-1 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 shrink-0">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              </div>
+              <span>
+                <strong class="text-white">Scalable Backend Data Sync Integrations:</strong> Engineered robust data sync pipelines using Nango for HubSpot Contacts, Companies, and Deals, supported by Zod validation, modular mappers, and Node.js ESM fixes for end-to-end type-safe synchronization.
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="mt-1.5 p-1 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shrink-0">
+                <i data-lucide="search" class="w-3.5 h-3.5"></i>
+              </div>
+              <span>
+                <strong class="text-white">Enterprise Search & Class-Based Django REST API:</strong> Built full-stack features for Complisun, including real-time search capabilities for compliance Policies, Procedures, and Agreements, alongside class-based REST APIs with full CRUD workflows.
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="mt-1.5 p-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+                <i data-lucide="boxes" class="w-3.5 h-3.5"></i>
+              </div>
+              <span>
+                <strong class="text-white">Dev/Prod Architecture & Frontend Modularization:</strong> Architected structured dev/prod environments with Docker and initiated frontend component integration across Complisun modules, improving usability, load performance, and code maintainability.
+              </span>
+            </li>
+          </ul>
+
+          <div class="mt-6 pt-5 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono text-slate-400 mr-2">TECH STACK:</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-cyan-300 text-xs font-mono">Django REST</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-cyan-300 text-xs font-mono">React.js</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-cyan-300 text-xs font-mono">TypeScript</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 text-xs font-mono">Node.js</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 text-xs font-mono">Docker</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 text-xs font-mono">Nango & Zod</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 text-xs font-mono">Python</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== LIVE TECH LAB (INTERACTIVE DEMOS) ==================== -->
+    <section id="demos" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800/80 pb-6">
+        <div>
+          <div class="text-xs font-mono font-bold text-purple-400 tracking-wider">02 // INTERACTIVE TECHNOLOGY PLAYGROUND</div>
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white mt-1">Live Systems & ML Simulator</h2>
+        </div>
+        <p class="text-sm font-mono text-slate-400 max-w-md">
+          Interact live with simulated replicas of Kritika's core ML, Signal Processing, and Distributed Architecture projects.
+        </p>
+      </div>
+
+      <!-- Demo Tab Switcher -->
+      <div class="flex flex-wrap gap-2.5 p-1.5 rounded-2xl bg-slate-950/80 border border-slate-800 font-mono text-xs sm:text-sm">
+        <button onclick="switchDemoTab('bss')" id="tab-btn-bss" class="demo-tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl font-medium transition flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm">
+          <i data-lucide="waves" class="w-4 h-4"></i>
+          <span>1. Blind Source Separation</span>
+        </button>
+
+        <button onclick="switchDemoTab('bny')" id="tab-btn-bny" class="demo-tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl font-medium transition flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-slate-900">
+          <i data-lucide="activity" class="w-4 h-4"></i>
+          <span>2. BNY AI Self-Healing</span>
+        </button>
+
+        <button onclick="switchDemoTab('speaker')" id="tab-btn-speaker" class="demo-tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl font-medium transition flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-slate-900">
+          <i data-lucide="mic" class="w-4 h-4"></i>
+          <span>3. Speaker CNN Recognition</span>
+        </button>
+
+        <button onclick="switchDemoTab('sso')" id="tab-btn-sso" class="demo-tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl font-medium transition flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-slate-900">
+          <i data-lucide="key" class="w-4 h-4"></i>
+          <span>4. SSO IITJ & RBAC Token</span>
+        </button>
+      </div>
+
+      <!-- DEMO CONTENT CONTAINER -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 relative overflow-hidden">
+
+        <!-- TAB 1: BLIND SOURCE SEPARATION -->
+        <div id="demo-tab-bss-content" class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-cyan-950 border border-cyan-500/30 text-[11px] font-mono text-cyan-300">
+                FASTICA ALGORITHM • NUMPY • FASTAPI • REACT
+              </div>
+              <h3 class="text-2xl font-display font-bold text-white mt-2">Independent Component Analysis (ICA) Audio Waveform Decomposer</h3>
+              <p class="text-slate-400 text-sm mt-1">Simulates separating a mixed multi-speaker audio recording into isolated vocal and ambient tracks in real-time.</p>
+            </div>
+            
+            <div class="flex items-center gap-3">
+              <button id="bss-play-btn" onclick="toggleBssSimulation()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono font-bold text-xs flex items-center gap-2 shadow-lg shadow-cyan-500/30 transition">
+                <i data-lucide="play" id="bss-play-icon" class="w-4 h-4 fill-current"></i>
+                <span id="bss-play-text">Simulate Separation</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Waveform Visualizer Displays -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-2">
+            <!-- Mixed Signal -->
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-red-400 font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                  INPUT: Mixed Audio Signal
+                </span>
+                <span class="text-slate-500">2 Audio Sources Mixed</span>
+              </div>
+              <canvas id="bss-mixed-canvas" class="w-full h-24 bg-slate-900/60 rounded-lg"></canvas>
+              <div class="text-[11px] font-mono text-slate-400 flex justify-between">
+                <span>Signal Matrix: X = AS</span>
+                <span>Sampling: 44.1 kHz</span>
+              </div>
+            </div>
+
+            <!-- Separated Source 1 (Voice) -->
+            <div class="p-4 rounded-xl bg-slate-950 border border-cyan-500/30 space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-cyan-300 font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                  OUTPUT 1: Recovered Voice
+                </span>
+                <span class="text-cyan-400 font-bold" id="bss-s1-status">READY</span>
+              </div>
+              <canvas id="bss-s1-canvas" class="w-full h-24 bg-slate-900/60 rounded-lg"></canvas>
+              <div class="text-[11px] font-mono text-slate-400 flex justify-between">
+                <span>FastICA Kurtosis Maximized</span>
+                <span class="text-cyan-400">SNR: +28.4 dB</span>
+              </div>
+            </div>
+
+            <!-- Separated Source 2 (Instrumental/Noise) -->
+            <div class="p-4 rounded-xl bg-slate-950 border border-purple-500/30 space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-purple-300 font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                  OUTPUT 2: Background Signal
+                </span>
+                <span class="text-purple-400 font-bold" id="bss-s2-status">READY</span>
+              </div>
+              <canvas id="bss-s2-canvas" class="w-full h-24 bg-slate-900/60 rounded-lg"></canvas>
+              <div class="text-[11px] font-mono text-slate-400 flex justify-between">
+                <span>Unmixing Matrix: W ≈ A⁻¹</span>
+                <span class="text-purple-400">Purity: 96.2%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls and Explanation -->
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono">
+            <div class="flex items-center gap-4 text-slate-300">
+              <span class="text-slate-400">ICA Iterations:</span>
+              <span class="text-cyan-400 font-bold">14 / 200 Max</span>
+              <span class="text-slate-400">Convergence Tolerance:</span>
+              <span class="text-purple-400 font-bold">1e-5 (Reached)</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-400">
+              <i data-lucide="code" class="w-4 h-4 text-cyan-400"></i>
+              <span>Tech: React Frontend • FastAPI Backend • NumPy Soundfile</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: BNY AI SELF-HEALING -->
+        <div id="demo-tab-bny-content" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-purple-950 border border-purple-500/30 text-[11px] font-mono text-purple-300">
+                LANGCHAIN4J • SPRING BOOT • ELASTICSEARCH • AUTONOMOUS RCA
+              </div>
+              <h3 class="text-2xl font-display font-bold text-white mt-2">BNY Autonomous AI Self-Healing & RCA Engine</h3>
+              <p class="text-slate-400 text-sm mt-1">Live simulation of automated production error detection, semantic failure correlation, and 95% confidence auto-fix execution.</p>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <button onclick="triggerSimulatedIncident()" class="px-4 py-2.5 rounded-xl bg-red-500 hover:bg-red-400 text-white font-mono font-bold text-xs flex items-center gap-2 shadow-lg shadow-red-500/25 transition">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                <span>Inject Fault</span>
+              </button>
+              <button onclick="runAutoHealWorkflow()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/25 transition">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Auto-Heal System</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <div class="text-[10px] font-mono text-slate-400">STAGE 1: DETECTION</div>
+              <div class="text-xs font-mono font-bold text-cyan-300" id="bny-stage-1">Elasticsearch Log Monitor</div>
+              <div class="text-[11px] text-slate-400 mt-1">Real-time anomalous pattern clustering across distributed pods.</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <div class="text-[10px] font-mono text-slate-400">STAGE 2: RCA INFERENCE</div>
+              <div class="text-xs font-mono font-bold text-purple-300" id="bny-stage-2">LangChain4j Root-Cause Engine</div>
+              <div class="text-[11px] text-slate-400 mt-1">Semantic correlation & fault isolation mapping.</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <div class="text-[10px] font-mono text-slate-400">STAGE 3: MAKER-CHECKER</div>
+              <div class="text-xs font-mono font-bold text-yellow-300" id="bny-stage-3">Confidence Validation</div>
+              <div class="text-[11px] text-slate-400 mt-1">Enforcing >95% threshold for production execution.</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <div class="text-[10px] font-mono text-slate-400">STAGE 4: RECOVERY</div>
+              <div class="text-xs font-mono font-bold text-emerald-300" id="bny-stage-4">Automated Remediation</div>
+              <div class="text-[11px] text-slate-400 mt-1">Zero-downtime hotfix & thread pool reset applied.</div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#020617] border border-slate-800 font-mono text-xs overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-900/80 border-b border-slate-800 text-slate-400">
+              <div class="flex items-center gap-2">
+                <i data-lucide="terminal" class="w-3.5 h-3.5 text-cyan-400"></i>
+                <span class="text-white text-[11px]">BNY Incident Operations Log Stream (Live)</span>
+              </div>
+              <span id="bny-live-indicator" class="text-emerald-400 flex items-center gap-1.5 text-[11px]">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                POLLING SERVICES
+              </span>
+            </div>
+
+            <div id="bny-log-console" class="p-4 space-y-1.5 h-44 overflow-y-auto text-[11px] leading-relaxed text-slate-300">
+              <div class="text-slate-500">[2026-05-12 14:02:10.104] [INFO] [ElasticsearchAgent] Ingesting telemetry from 48 distributed microservice nodes...</div>
+              <div class="text-emerald-400">[2026-05-12 14:02:12.441] [STATUS] All services nominal. Health index: 99.98%. Zero cascading locks detected.</div>
+              <div class="text-cyan-400">[2026-05-12 14:02:15.918] [AI-WATCHDOG] Ready for anomaly triage. Click "Inject Fault" to simulate live failure.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: SPEAKER RECOGNITION -->
+        <div id="demo-tab-speaker-content" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-blue-950 border border-blue-500/30 text-[11px] font-mono text-blue-300">
+                CNN EMBEDDINGS • COSINE SIMILARITY • WEBSOCKETS • FASTAPI
+              </div>
+              <h3 class="text-2xl font-display font-bold text-white mt-2">Real-Time Speaker Identification Neural Classifier</h3>
+              <p class="text-slate-400 text-sm mt-1">Live simulation of audio streaming over WebSockets, deep CNN embedding vector extraction, and cosine distance speaker verification.</p>
+            </div>
+            
+            <div class="flex items-center gap-3">
+              <button onclick="testSpeakerMatch('kritika')" class="px-4 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 hover:bg-cyan-500/30 font-mono text-xs flex items-center gap-1.5">
+                <i data-lucide="mic" class="w-3.5 h-3.5"></i> Stream Sample 1 (Kritika)
+              </button>
+              <button onclick="testSpeakerMatch('unknown')" class="px-4 py-2 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/50 hover:bg-purple-500/30 font-mono text-xs flex items-center gap-1.5">
+                <i data-lucide="user-x" class="w-3.5 h-3.5"></i> Stream Sample 2 (Unknown)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+              <div class="flex justify-between items-center text-xs font-mono">
+                <span class="text-slate-300 flex items-center gap-2">
+                  <i data-lucide="radio" class="w-4 h-4 text-cyan-400 animate-pulse"></i>
+                  WebSocket Audio Stream (16kHz PCM)
+                </span>
+                <span class="text-cyan-400" id="speaker-stream-status">STREAM ACTIVE</span>
+              </div>
+              <canvas id="speaker-audio-canvas" class="w-full h-28 bg-slate-900/80 rounded-lg"></canvas>
+              <div class="flex justify-between text-[11px] font-mono text-slate-500">
+                <span>Embedding Model: ResNet-CNN Audio Backbone</span>
+                <span>Feature Size: 128-d latent</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 p-5 rounded-xl bg-slate-950 border border-cyan-500/30 space-y-4">
+              <div class="text-xs font-mono text-slate-400">COSINE SIMILARITY SCORE</div>
+              
+              <div class="flex items-end gap-3">
+                <div class="text-4xl font-display font-extrabold text-cyan-400" id="similarity-score-text">97.2%</div>
+                <div class="text-xs font-mono text-emerald-400 font-semibold mb-1" id="similarity-verdict">✓ VERIFIED: KRITIKA JAIN</div>
+              </div>
+
+              <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden">
+                <div id="similarity-score-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-500" style="width: 97.2%"></div>
+              </div>
+
+              <div class="text-xs font-mono space-y-1.5 pt-2 border-t border-slate-800 text-slate-400">
+                <div class="flex justify-between">
+                  <span>Cosine Metric:</span>
+                  <span class="text-white" id="cosine-raw-val">0.9842</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Classification Threshold:</span>
+                  <span class="text-slate-300">0.8500</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Inference Latency:</span>
+                  <span class="text-cyan-300">32ms (WebSocket)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: SSO IITJ & RBAC -->
+        <div id="demo-tab-sso-content" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-[11px] font-mono text-emerald-300">
+                OAUTH2 • OPENID CONNECT • JWT • FASTAPI • POSTGRESQL
+              </div>
+              <h3 class="text-2xl font-display font-bold text-white mt-2">Centralized SSO IITJ & Role-Based Access Control (RBAC)</h3>
+              <p class="text-slate-400 text-sm mt-1">Interactive JWT token inspector with stateless RBAC claims and cryptographic signature validation across IIT Jodhpur apps.</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono text-slate-400">Simulate Role:</span>
+              <select id="sso-role-select" onchange="updateJwtPayload(this.value)" class="bg-slate-900 border border-slate-700 text-cyan-300 font-mono text-xs rounded-lg px-3 py-2 outline-none focus:border-cyan-400">
+                <option value="admin">Core Admin (DevlUp Labs)</option>
+                <option value="student_rep">Student Representative (BAI)</option>
+                <option value="student">UG Student (IIT Jodhpur)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 font-mono text-xs">
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="flex justify-between text-slate-400 text-[11px]">
+                <span class="text-cyan-400">ENCODED JWT BEARER TOKEN</span>
+                <span class="text-emerald-400">ALGORITHM: RS256</span>
+              </div>
+              <div class="p-3 bg-slate-900 rounded-lg text-slate-400 break-all text-[11px] leading-relaxed select-all" id="jwt-encoded-box">
+                <span class="text-red-400">eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9</span>.<span class="text-purple-400" id="jwt-payload-encoded">eyJzdWIiOiJrcml0aWthLmphaW4iLCJlbWFpbCI6ImtyaXRpMjAyamFpbkBnbWFpbC5jb20iLCJpbnN0aXR1dGUiOiJJTVRKb2RocHVyIiwicm9sZXMiOlsiQURNSU4iLCJERUxVUExBQlNfQ09SRSJdfQ</span>.<span class="text-cyan-400">k9Fz8M_w3Qx2n9L...SignatureVerified</span>
+              </div>
+              <div class="text-[10px] text-slate-500">Color legend: <span class="text-red-400">Header</span> • <span class="text-purple-400">Claims Payload</span> • <span class="text-cyan-400">Signature</span></div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-950 border border-cyan-500/30 space-y-2">
+              <div class="flex justify-between text-slate-400 text-[11px]">
+                <span class="text-purple-300">DECODED STATELESS RBAC PAYLOAD</span>
+                <span class="text-emerald-400">VALID SESSION</span>
+              </div>
+              <pre class="p-3 bg-slate-900 rounded-lg text-cyan-300 text-[11px] overflow-x-auto" id="jwt-decoded-json">{
+  "sub": "kritika.jain@iitj.ac.in",
+  "name": "Kritika Jain",
+  "institute": "Indian Institute of Technology, Jodhpur",
+  "roles": ["CORE_DEVELOPER", "DEVLUP_LEAD", "SYSTEM_ADMIN"],
+  "permissions": [
+    "iitj:portal:read",
+    "iitj:apps:write",
+    "iitj:oauth:manage"
+  ],
+  "exp": 1790000000
+}</pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section id="projects" class="space-y-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800/80 pb-6">
+        <div>
+          <div class="text-xs font-mono font-bold text-cyan-400 tracking-wider">03 // FEATURED CODEBASE</div>
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white mt-1">Highlighted Projects</h2>
+        </div>
+        
+        <!-- Filter Tabs -->
+        <div class="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 font-mono text-xs">
+          <button onclick="filterProjects('all')" class="proj-filter-btn px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 font-semibold" data-filter="all">All</button>
+          <button onclick="filterProjects('ml')" class="proj-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white" data-filter="ml">AI / Signal</button>
+          <button onclick="filterProjects('fullstack')" class="proj-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white" data-filter="fullstack">Full-Stack</button>
+          <button onclick="filterProjects('systems')" class="proj-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white" data-filter="systems">Systems</button>
+        </div>
+      </div>
+
+      <!-- Projects Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- PROJECT 1: Blind Source Separation -->
+        <div class="project-card glass-card rounded-2xl p-6 border border-white/10 glass-card-hover flex flex-col justify-between transition-all duration-300 group" data-category="ml">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 group-hover:scale-110 transition">
+                <i data-lucide="waves" class="w-6 h-6"></i>
+              </div>
+              <div class="flex items-center gap-3 text-slate-400">
+                <a href="https://github.com/Kritikaj2005" target="_blank" rel="noopener" class="hover:text-cyan-400 transition" title="View Source on GitHub">
+                  <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <button onclick="switchDemoTab('bss'); document.querySelector('#demos').scrollIntoView({behavior: 'smooth'})" class="hover:text-cyan-400 transition" title="Launch Demo in Lab">
+                  <i data-lucide="external-link" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-mono text-cyan-400 font-semibold">SIGNAL PROCESSING & ML</div>
+              <h3 class="text-xl font-display font-bold text-white mt-1 group-hover:text-cyan-300 transition">Blind Source Separation (ICA)</h3>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Interactive web application for uploading mixed multi-speaker audio signals with real-time waveform visualization. Implemented FastICA in FastAPI using NumPy and Soundfile to extract and isolate original voice and background sources.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-cyan-300">FastAPI</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">NumPy</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">React</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">Tailwind CSS</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">Soundfile</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">Matplotlib</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 2: SSO IITJ SDK & JWT -->
+        <div class="project-card glass-card rounded-2xl p-6 border border-white/10 glass-card-hover flex flex-col justify-between transition-all duration-300 group" data-category="systems">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="p-2.5 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20 group-hover:scale-110 transition">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+              </div>
+              <div class="flex items-center gap-3 text-slate-400">
+                <a href="https://github.com/Kritikaj2005" target="_blank" rel="noopener" class="hover:text-purple-400 transition" title="View on GitHub">
+                  <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <button onclick="switchDemoTab('sso'); document.querySelector('#demos').scrollIntoView({behavior: 'smooth'})" class="hover:text-purple-400 transition" title="Inspect JWT">
+                  <i data-lucide="external-link" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-mono text-purple-400 font-semibold">DISTRIBUTED AUTH & SECURITY</div>
+              <h3 class="text-xl font-display font-bold text-white mt-1 group-hover:text-purple-300 transition">SSO IITJ: SDK & JWT Auth</h3>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Robust centralized single sign-on authentication platform using OAuth2 and OpenID Connect for IIT Jodhpur apps. Integrates JWT stateless authentication with Role-Based Access Control (RBAC) for fault-tolerant session handling.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-purple-300">OAuth2</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">FastAPI</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">JWT</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">PostgreSQL</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">RBAC</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 3: Speaker Recognition System -->
+        <div class="project-card glass-card rounded-2xl p-6 border border-white/10 glass-card-hover flex flex-col justify-between transition-all duration-300 group" data-category="ml">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 group-hover:scale-110 transition">
+                <i data-lucide="mic" class="w-6 h-6"></i>
+              </div>
+              <div class="flex items-center gap-3 text-slate-400">
+                <a href="https://github.com/Kritikaj2005" target="_blank" rel="noopener" class="hover:text-emerald-400 transition" title="View Source on GitHub">
+                  <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <button onclick="switchDemoTab('speaker'); document.querySelector('#demos').scrollIntoView({behavior: 'smooth'})" class="hover:text-emerald-400 transition" title="Launch Demo in Lab">
+                  <i data-lucide="external-link" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-mono text-emerald-400 font-semibold">DEEP LEARNING & AUDIO STREAMING</div>
+              <h3 class="text-xl font-display font-bold text-white mt-1 group-hover:text-emerald-300 transition">Speaker Recognition Engine</h3>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Full-stack real-time speaker identification system utilizing a CNN embedding model and cosine similarity for high-accuracy audio classification. Features React/TypeScript frontend with FastAPI and WebSockets for live streaming.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-emerald-300">CNN Embeddings</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">WebSockets</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">FastAPI</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">TypeScript</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">Docker</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">GitHub Actions</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 4: BNY Self-Healing Recovery Platform -->
+        <div class="project-card glass-card rounded-2xl p-6 border border-white/10 glass-card-hover flex flex-col justify-between transition-all duration-300 group" data-category="systems">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:scale-110 transition">
+                <i data-lucide="cpu" class="w-6 h-6"></i>
+              </div>
+              <div class="flex items-center gap-3 text-slate-400">
+                <span class="text-xs font-mono bg-blue-950 text-blue-300 px-2 py-0.5 rounded border border-blue-800">BNY CORE</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-mono text-blue-400 font-semibold">ENTERPRISE RESILIENCE ARCHITECTURE</div>
+              <h3 class="text-xl font-display font-bold text-white mt-1 group-hover:text-blue-300 transition">Autonomous Self-Healing System</h3>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Multi-stage ML inference pipeline with LangChain4j and Elasticsearch for automated failure correlation, cascading fault isolation, and Maker-Checker incident dashboard with 95% confidence threshold auto-fix triggers.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-blue-300">Java 21</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">Spring Boot</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">LangChain4j</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">Elasticsearch</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">OAuth2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 5: Complisun Compliance Platform -->
+        <div class="project-card glass-card rounded-2xl p-6 border border-white/10 glass-card-hover flex flex-col justify-between transition-all duration-300 group" data-category="fullstack">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 group-hover:scale-110 transition">
+                <i data-lucide="layers" class="w-6 h-6"></i>
+              </div>
+              <div class="flex items-center gap-3 text-slate-400">
+                <span class="text-xs font-mono bg-cyan-950 text-cyan-300 px-2 py-0.5 rounded border border-cyan-800">DIGITAL ALPHA</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-mono text-cyan-400 font-semibold">ENTERPRISE FULL-STACK & SYNC</div>
+              <h3 class="text-xl font-display font-bold text-white mt-1 group-hover:text-cyan-300 transition">Complisun Regulatory Platform</h3>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Real-time search engine for Policies and Agreements, class-based Django REST APIs, and automated Nango HubSpot synchronization pipelines with type-safe Zod validation.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-cyan-300">Django REST</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">React.js</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">TypeScript</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">Docker</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">Nango</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 6: Prometeo '25 Web Portal -->
+        <div class="project-card glass-card rounded-2xl p-6 border border-white/10 glass-card-hover flex flex-col justify-between transition-all duration-300 group" data-category="fullstack">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="p-2.5 rounded-xl bg-pink-500/10 text-pink-400 border border-pink-500/20 group-hover:scale-110 transition">
+                <i data-lucide="globe" class="w-6 h-6"></i>
+              </div>
+              <div class="flex items-center gap-3 text-slate-400">
+                <span class="text-xs font-mono bg-pink-950 text-pink-300 px-2 py-0.5 rounded border border-pink-800">IIT JODHPUR</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-mono text-pink-400 font-semibold">HIGH-CONCURRENCY EVENT PORTAL</div>
+              <h3 class="text-xl font-display font-bold text-white mt-1 group-hover:text-pink-300 transition">Prometeo Web Experience</h3>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Official web platform for IIT Jodhpur's National Technical and Entrepreneurial Fest. Managed registrations, dynamic event scheduling, team collaboration, and responsive animations for thousands of attendees.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-pink-300">React</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">Tailwind CSS</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">REST API</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">Git</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS MATRIX ==================== -->
+    <section id="skills" class="space-y-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800/80 pb-6">
+        <div>
+          <div class="text-xs font-mono font-bold text-emerald-400 tracking-wider">04 // TECHNICAL ARSENAL</div>
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white mt-1">Skills & Proficiencies</h2>
+        </div>
+        <p class="text-sm font-mono text-slate-400 max-w-md">
+          A balanced foundation spanning low-level algorithms, enterprise backends, signal processing, and modern reactive interfaces.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- CATEGORY 1: Programming Languages -->
+        <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg">Core Languages</h3>
+              <p class="text-xs font-mono text-slate-400">Algorithmic & Object-Oriented</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <div>
+              <div class="flex justify-between text-xs font-mono text-slate-300 mb-1">
+                <span class="font-bold text-white">C++ / STL</span>
+                <span class="text-cyan-400">DSA & Performance</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-cyan-400 h-full rounded-full" style="width: 90%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-mono text-slate-300 mb-1">
+                <span class="font-bold text-white">Java (Java 21)</span>
+                <span class="text-cyan-400">Spring Boot & Enterprise</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-cyan-400 h-full rounded-full" style="width: 88%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-mono text-slate-300 mb-1">
+                <span class="font-bold text-white">Python</span>
+                <span class="text-cyan-400">FastAPI, NumPy & ML</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-cyan-400 h-full rounded-full" style="width: 92%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-mono text-slate-300 mb-1">
+                <span class="font-bold text-white">JavaScript / TypeScript</span>
+                <span class="text-cyan-400">Full-Stack & React</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-cyan-400 h-full rounded-full" style="width: 85%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-mono text-slate-300 mb-1">
+                <span class="font-bold text-white">SQL</span>
+                <span class="text-cyan-400">Relational & Schema Design</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-cyan-400 h-full rounded-full" style="width: 86%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORY 2: Backend & Distributed Frameworks -->
+        <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/20">
+              <i data-lucide="server" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg">Backend & Systems</h3>
+              <p class="text-xs font-mono text-slate-400">Microservices & APIs</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1.5 rounded-xl bg-purple-950/60 border border-purple-500/30 text-purple-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="box" class="w-3.5 h-3.5"></i> Spring Boot
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-purple-950/60 border border-purple-500/30 text-purple-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i> FastAPI
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-purple-950/60 border border-purple-500/30 text-purple-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Django REST
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-purple-950/60 border border-purple-500/30 text-purple-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="activity" class="w-3.5 h-3.5"></i> Node.js
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-purple-950/60 border border-purple-500/30 text-purple-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="key" class="w-3.5 h-3.5"></i> OAuth2 & JWT
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-purple-950/60 border border-purple-500/30 text-purple-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="radio" class="w-3.5 h-3.5"></i> WebSockets
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-purple-950/60 border border-purple-500/30 text-purple-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="database" class="w-3.5 h-3.5"></i> Elasticsearch
+            </span>
+          </div>
+
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-400 space-y-1 mt-3">
+            <div class="text-purple-300 font-semibold">DISTRIBUTED CAPABILITIES:</div>
+            <div>• Autonomous Error Recovery & RCA</div>
+            <div>• Maker-Checker Approval Governance</div>
+            <div>• Stateless Session Handling & RBAC</div>
+          </div>
+        </div>
+
+        <!-- CATEGORY 3: Frontend & UI Engineering -->
+        <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <i data-lucide="layout" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg">Frontend & Interfaces</h3>
+              <p class="text-xs font-mono text-slate-400">Interactive UI Architecture</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="atom" class="w-3.5 h-3.5"></i> React.js
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="shield" class="w-3.5 h-3.5"></i> Angular
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="palette" class="w-3.5 h-3.5"></i> Tailwind CSS
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="code" class="w-3.5 h-3.5"></i> HTML5 & CSS3
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Framer Motion / Canvas
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-mono text-xs flex items-center gap-1.5">
+              <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Zod Validation
+            </span>
+          </div>
+
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-400 space-y-1 mt-3">
+            <div class="text-emerald-300 font-semibold">UI EXPERTISE:</div>
+            <div>• Real-time Waveform Canvas Renderers</div>
+            <div>• Responsive Micro-Interactions & Glassmorphism</div>
+            <div>• Modular Component Repositories</div>
+          </div>
+        </div>
+
+        <!-- CATEGORY 4: ML, AI & Signal Processing -->
+        <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-lg bg-pink-500/10 text-pink-400 border border-pink-500/20">
+              <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg">AI, ML & Signals</h3>
+              <p class="text-xs font-mono text-slate-400">Audio, LangChain & Deep Learning</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1.5 rounded-xl bg-pink-950/60 border border-pink-500/30 text-pink-300 font-mono text-xs">LangChain4j</span>
+            <span class="px-3 py-1.5 rounded-xl bg-pink-950/60 border border-pink-500/30 text-pink-300 font-mono text-xs">NumPy</span>
+            <span class="px-3 py-1.5 rounded-xl bg-pink-950/60 border border-pink-500/30 text-pink-300 font-mono text-xs">Soundfile</span>
+            <span class="px-3 py-1.5 rounded-xl bg-pink-950/60 border border-pink-500/30 text-pink-300 font-mono text-xs">Matplotlib</span>
+            <span class="px-3 py-1.5 rounded-xl bg-pink-950/60 border border-pink-500/30 text-pink-300 font-mono text-xs">CNN Audio Embeddings</span>
+            <span class="px-3 py-1.5 rounded-xl bg-pink-950/60 border border-pink-500/30 text-pink-300 font-mono text-xs">FastICA (Signal Decomp)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-pink-950/60 border border-pink-500/30 text-pink-300 font-mono text-xs">Cosine Similarity Classification</span>
+          </div>
+        </div>
+
+        <!-- CATEGORY 5: Databases & Cloud / DevOps -->
+        <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20">
+              <i data-lucide="database" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg">Databases & DevOps</h3>
+              <p class="text-xs font-mono text-slate-400">Containers & Storage</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1.5 rounded-xl bg-blue-950/60 border border-blue-500/30 text-blue-300 font-mono text-xs">PostgreSQL</span>
+            <span class="px-3 py-1.5 rounded-xl bg-blue-950/60 border border-blue-500/30 text-blue-300 font-mono text-xs">Oracle DB</span>
+            <span class="px-3 py-1.5 rounded-xl bg-blue-950/60 border border-blue-500/30 text-blue-300 font-mono text-xs">Docker</span>
+            <span class="px-3 py-1.5 rounded-xl bg-blue-950/60 border border-blue-500/30 text-blue-300 font-mono text-xs">Git & GitHub Actions</span>
+            <span class="px-3 py-1.5 rounded-xl bg-blue-950/60 border border-blue-500/30 text-blue-300 font-mono text-xs">Nango Integrations</span>
+            <span class="px-3 py-1.5 rounded-xl bg-blue-950/60 border border-blue-500/30 text-blue-300 font-mono text-xs">CI/CD Automation</span>
+          </div>
+        </div>
+
+        <!-- CATEGORY 6: Electrical & Systems Engineering -->
+        <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-lg bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg">Systems & Hardware</h3>
+              <p class="text-xs font-mono text-slate-400">Undergraduate Core</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1.5 rounded-xl bg-yellow-950/60 border border-yellow-500/30 text-yellow-300 font-mono text-xs">Digital Design</span>
+            <span class="px-3 py-1.5 rounded-xl bg-yellow-950/60 border border-yellow-500/30 text-yellow-300 font-mono text-xs">Signals & Systems</span>
+            <span class="px-3 py-1.5 rounded-xl bg-yellow-950/60 border border-yellow-500/30 text-yellow-300 font-mono text-xs">Computer Architecture</span>
+            <span class="px-3 py-1.5 rounded-xl bg-yellow-950/60 border border-yellow-500/30 text-yellow-300 font-mono text-xs">Embedded Systems</span>
+            <span class="px-3 py-1.5 rounded-xl bg-yellow-950/60 border border-yellow-500/30 text-yellow-300 font-mono text-xs">Communication Systems</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== LEADERSHIP, EDUCATION & ACHIEVEMENTS ==================== -->
+    <section id="leadership" class="space-y-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800/80 pb-6">
+        <div>
+          <div class="text-xs font-mono font-bold text-purple-400 tracking-wider">05 // COMMUNITY & ACADEMICS</div>
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white mt-1">Leadership & Education</h2>
+        </div>
+        <p class="text-sm font-mono text-slate-400 max-w-md">
+          Positions of responsibility, open-source community contributions, and rigorous undergraduate coursework.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left: Positions of Responsibility & Achievements -->
+        <div class="lg:col-span-7 space-y-4">
+          <h3 class="text-xl font-display font-bold text-white flex items-center gap-2">
+            <i data-lucide="award" class="w-5 h-5 text-cyan-400"></i>
+            Positions of Responsibility (POR)
+          </h3>
+
+          <!-- POR Card 1: DevlUp Labs -->
+          <div class="glass-card rounded-2xl p-5 border border-white/10 glass-card-hover transition space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display font-bold text-white text-base">Core Member — DevlUp Labs</h4>
+              <span class="text-xs font-mono text-cyan-400">IIT Jodhpur</span>
+            </div>
+            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Active core developer for IIT Jodhpur's premier open-source technical community. Mentoring junior developers, organizing hackathons, and architecting campus-wide developer infrastructure.
+            </p>
+          </div>
+
+          <!-- POR Card 2: Prometeo -->
+          <div class="glass-card rounded-2xl p-5 border border-white/10 glass-card-hover transition space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display font-bold text-white text-base">Assistant Head in Web Development</h4>
+              <span class="text-xs font-mono text-purple-400">Prometeo '25</span>
+            </div>
+            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Led the frontend & web operations team for Prometeo (National Technical and Entrepreneurial Fest of IIT Jodhpur), engineering high-traffic portals and real-time event management.
+            </p>
+          </div>
+
+          <!-- POR Card 3: Student Rep BAI -->
+          <div class="glass-card rounded-2xl p-5 border border-white/10 glass-card-hover transition space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display font-bold text-white text-base">Student Representative (UG 1st Year)</h4>
+              <span class="text-xs font-mono text-emerald-400">BAI, IIT Jodhpur</span>
+            </div>
+            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Elected to represent the entire undergraduate first-year batch on the Board of Academic Interaction (BAI), facilitating curriculum feedback and student-faculty dialogue.
+            </p>
+          </div>
+
+          <!-- POR Card 4: Student Guide SWC -->
+          <div class="glass-card rounded-2xl p-5 border border-white/10 glass-card-hover transition space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display font-bold text-white text-base">Student Guide (UG 2nd Year)</h4>
+              <span class="text-xs font-mono text-blue-400">SWC, IIT Jodhpur</span>
+            </div>
+            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Appointed by the Student Wellbeing Committee (SWC) to mentor incoming undergraduates on academic balance, engineering skill development, and campus integration.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Education & Relevant Coursework (Clean, No CGPA/Percentages) -->
+        <div class="lg:col-span-5 space-y-6">
+          <h3 class="text-xl font-display font-bold text-white flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-purple-400"></i>
+            Education & Coursework
+          </h3>
+
+          <!-- IIT Jodhpur Education Card -->
+          <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-4">
+            <div>
+              <div class="flex justify-between items-start">
+                <div>
+                  <h4 class="font-display font-bold text-white text-lg">Indian Institute of Technology, Jodhpur</h4>
+                  <div class="text-xs font-mono text-cyan-400 mt-0.5">Bachelor of Technology in Electrical Engineering</div>
+                </div>
+                <span class="text-xs font-mono text-cyan-400 font-bold bg-cyan-950/80 px-2.5 py-1 rounded-lg border border-cyan-500/30">2023 – PRESENT</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                Specializing in digital system design, pattern recognition, machine learning algorithms, and distributed software engineering.
+              </p>
+            </div>
+
+            <!-- Coursework Grid -->
+            <div class="pt-3 border-t border-slate-800 space-y-2">
+              <div class="text-xs font-mono text-slate-400">UNDERGRADUATE ENGINEERING COURSEWORK:</div>
+              <div class="grid grid-cols-2 gap-2 text-xs font-mono text-slate-300">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                  <span>Data Structures & Algo</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                  <span>Pattern Recognition & ML</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                  <span>Signals & Systems</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                  <span>Computer Organization</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                  <span>Digital Design</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                  <span>Embedded Systems</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                  <span>Communication Systems</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                  <span>Intro to CS</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="space-y-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800/80 pb-6">
+        <div>
+          <div class="text-xs font-mono font-bold text-cyan-400 tracking-wider">06 // GET IN TOUCH</div>
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white mt-1">Initiate Contact</h2>
+        </div>
+        <p class="text-sm font-mono text-slate-400 max-w-md">
+          Open for engineering discussions, research collaborations, and high-impact opportunities.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Quick Direct Channels Card -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 space-y-6">
+            <h3 class="text-xl font-display font-bold text-white">Direct Communication Channels</h3>
+            
+            <div class="space-y-4">
+              <!-- Email Card -->
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between group">
+                <div class="flex items-center gap-3.5">
+                  <div class="p-2.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-mono text-slate-400">EMAIL ADDRESS</div>
+                    <a href="mailto:kriti202jain@gmail.com" class="text-sm font-mono font-semibold text-white group-hover:text-cyan-400 transition">kriti202jain@gmail.com</a>
+                  </div>
+                </div>
+                <button onclick="copyToClipboard('kriti202jain@gmail.com', 'Email copied to clipboard!')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-cyan-400 transition" title="Copy Email">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- LinkedIn Card -->
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between group">
+                <div class="flex items-center gap-3.5">
+                  <div class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-mono text-slate-400">LINKEDIN PROFILE</div>
+                    <a href="https://linkedin.com/in/kritika-jain" target="_blank" rel="noopener" class="text-sm font-mono font-semibold text-white group-hover:text-blue-400 transition">linkedin.com/in/kritika-jain</a>
+                  </div>
+                </div>
+                <a href="https://linkedin.com/in/kritika-jain" target="_blank" rel="noopener" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-blue-400 transition" title="Open LinkedIn">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+              </div>
+
+              <!-- GitHub Card -->
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between group">
+                <div class="flex items-center gap-3.5">
+                  <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-mono text-slate-400">GITHUB REPOSITORIES</div>
+                    <a href="https://github.com/Kritikaj2005" target="_blank" rel="noopener" class="text-sm font-mono font-semibold text-white group-hover:text-emerald-400 transition">github.com/Kritikaj2005</a>
+                  </div>
+                </div>
+                <a href="https://github.com/Kritikaj2005" target="_blank" rel="noopener" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 transition" title="Open GitHub">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: Interactive Message Dispatch Form -->
+        <div class="lg:col-span-7">
+          <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 space-y-6">
+            <div>
+              <h3 class="text-xl font-display font-bold text-white">Send a Direct Dispatch</h3>
+              <p class="text-slate-400 text-xs sm:text-sm font-mono mt-1">Direct transmission straight to Kritika's inbox.</p>
+            </div>
+
+            <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-mono text-slate-300">YOUR NAME / ORG</label>
+                  <input type="text" id="contact-name" required placeholder="e.g. Elena Rostova / Google DeepMind" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-white font-sans text-sm focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 transition" />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label class="text-xs font-mono text-slate-300">REPLY EMAIL</label>
+                  <input type="email" id="contact-email" required placeholder="you@company.com" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-white font-sans text-sm focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 transition" />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-mono text-slate-300">SUBJECT</label>
+                <input type="text" id="contact-subject" required placeholder="Engineering Role / Project Collaboration / Chat" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-white font-sans text-sm focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 transition" />
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-mono text-slate-300">MESSAGE BODY</label>
+                <textarea id="contact-message" rows="4" required placeholder="Hi Kritika, I came across your portfolio and would love to discuss..." class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-white font-sans text-sm focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 transition"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.01] transition">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Transmit Message</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-800/80 pt-10 pb-6 text-xs font-mono text-slate-400">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+          <span>Designed & Engineered by <strong class="text-white">Kritika Jain</strong> • IIT Jodhpur</span>
+        </div>
+
+        <div class="flex items-center gap-6">
+          <span class="text-slate-500">SYSTEM TIME: <span id="footer-live-clock" class="text-cyan-400">--:--:--</span></span>
+          <span class="text-slate-500">STATUS: <span class="text-emerald-400">OPERATIONAL</span></span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ==================== INTERACTIVE CLI MODAL (TERMINAL) ==================== -->
+  <div id="terminal-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6 transition-all duration-300">
+    <div class="w-full max-w-3xl glass-card rounded-2xl border border-purple-500/40 shadow-2xl shadow-purple-500/20 overflow-hidden font-mono text-xs flex flex-col h-[520px]">
+      
+      <!-- Terminal Window Bar -->
+      <div class="flex items-center justify-between px-4 py-3 bg-[#0a0f1d] border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <button onclick="closeTerminal()" class="w-3 h-3 rounded-full bg-red-500 hover:opacity-80 transition"></button>
+          <button onclick="minimizeTerminal()" class="w-3 h-3 rounded-full bg-yellow-500 hover:opacity-80 transition"></button>
+          <button onclick="maximizeTerminal()" class="w-3 h-3 rounded-full bg-green-500 hover:opacity-80 transition"></button>
+          <span class="text-slate-400 text-xs ml-3 flex items-center gap-1.5">
+            <i data-lucide="terminal" class="w-3.5 h-3.5 text-purple-400"></i>
+            kritika@iitj-kernel-v2: ~/portfolio (zsh)
+          </span>
+        </div>
+
+        <button onclick="closeTerminal()" class="text-slate-400 hover:text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Terminal Output Scroll Area -->
+      <div id="terminal-output" class="flex-1 p-4 overflow-y-auto space-y-2 bg-[#030712]/95 text-slate-300 select-text leading-relaxed">
+        <div class="text-cyan-400">
+          ==============================================================<br/>
+          &nbsp;★ KRITIKA JAIN // INTERACTIVE SYSTEM CLI v2.4<br/>
+          &nbsp;★ IIT Jodhpur EE | Incoming SDE Intern @ BNY<br/>
+          ==============================================================
+        </div>
+        <div class="text-slate-400">
+          Type <span class="text-yellow-300 font-bold">'help'</span> for a list of available commands or <span class="text-cyan-300 font-bold">'demos'</span> to run live simulations.
+        </div>
+      </div>
+
+      <!-- Terminal Input Line -->
+      <div class="flex items-center gap-2 px-4 py-3 bg-[#0a0f1d] border-t border-slate-800">
+        <span class="text-cyan-400 font-bold">kritika@iitj:~$</span>
+        <input type="text" id="terminal-cli-input" class="flex-1 bg-transparent text-white outline-none border-none font-mono text-xs focus:ring-0 placeholder-slate-600" placeholder="Type a command (e.g. help, skills, exp, projects, clear)..." autocomplete="off" spellcheck="false" />
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION POPUP -->
+  <div id="toast" class="fixed top-20 right-6 z-50 glass-card px-4 py-3 rounded-xl border border-cyan-500/40 text-cyan-300 font-mono text-xs shadow-xl translate-y-[-100px] opacity-0 transition-all duration-300 flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400"></i>
+    <span id="toast-message">Message transmitted!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC & SIMULATORS ==================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // ================= SOUND SYNTHESIZER (WEB AUDIO API) =================
+    class SoundEngine {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+          }
+        }
+      }
+      playClick() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(800, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(400, this.ctx.currentTime + 0.04);
+          gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.04);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.04);
+        } catch (e) {}
+      }
+      playSuccess() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, this.ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, this.ctx.currentTime + 0.08);
+          osc.frequency.setValueAtTime(783.99, this.ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.3);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.3);
+        } catch (e) {}
+      }
+      playAlert() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(300, this.ctx.currentTime);
+          osc.frequency.setValueAtTime(200, this.ctx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.2);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.2);
+        } catch (e) {}
+      }
+    }
+    const soundEngine = new SoundEngine();
+
+    // Sound toggle listener
+    const soundToggleBtn = document.getElementById('sound-toggle-btn');
+    soundToggleBtn.addEventListener('click', () => {
+      soundEngine.enabled = !soundEngine.enabled;
+      const soundText = document.getElementById('sound-text');
+      const soundIcon = document.getElementById('sound-icon');
+      const ping = document.getElementById('sound-indicator-ping');
+      const dot = document.getElementById('sound-indicator-dot');
+
+      if (soundEngine.enabled) {
+        soundText.textContent = 'SFX: ON';
+        soundIcon.setAttribute('data-lucide', 'volume-2');
+        ping.classList.remove('hidden');
+        dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-cyan-500';
+        soundEngine.playSuccess();
+      } else {
+        soundText.textContent = 'SFX: OFF';
+        soundIcon.setAttribute('data-lucide', 'volume-x');
+        ping.classList.add('hidden');
+        dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-slate-500';
+      }
+      lucide.createIcons();
+    });
+
+    // Add audio click feedback to all interactive elements
+    document.querySelectorAll('button, a, input, select').forEach(el => {
+      el.addEventListener('mouseenter', () => soundEngine.playClick());
+    });
+
+    // ================= PARTICLE CANVAS CONSTELLATION =================
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const particles = [];
+    const particleCount = Math.min(width < 768 ? 40 : 80, 100);
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7,
+        radius: Math.random() * 2 + 1,
+        color: i % 3 === 0 ? 'rgba(6, 182, 212, 0.4)' : (i % 3 === 1 ? 'rgba(168, 85, 247, 0.35)' : 'rgba(16, 185, 129, 0.35)')
+      });
+    }
+
+    let mouseX = -1000, mouseY = -1000;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      const cursorGlow = document.getElementById('cursor-glow');
+      cursorGlow.style.left = `${e.clientX}px`;
+      cursorGlow.style.top = `${e.clientY}px`;
+    });
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${0.08 * (1 - dist / 120)})`;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // ================= TYPEWRITER EFFECT =================
+    const roles = [
+      'Autonomous AI Self-Healing Systems',
+      'High-Throughput Distributed Microservices',
+      'Audio Signal Processing & FastICA ML',
+      'Stateless OAuth2 / RBAC Architectures',
+      'Electrical Engineering @ IIT Jodhpur'
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typewriterEl = document.getElementById('typewriter-text');
+
+    function typeEffect() {
+      const currentRole = roles[roleIdx];
+      if (isDeleting) {
+        typewriterEl.textContent = currentRole.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        typewriterEl.textContent = currentRole.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let speed = isDeleting ? 30 : 65;
+      if (!isDeleting && charIdx === currentRole.length) {
+        speed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        speed = 500;
+      }
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // ================= LIVE FOOTER CLOCK =================
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('footer-live-clock').textContent = now.toTimeString().split(' ')[0] + ' IST';
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ================= DEMO TAB SWITCHING =================
+    function switchDemoTab(tab) {
+      soundEngine.playClick();
+      ['bss', 'bny', 'speaker', 'sso'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const content = document.getElementById(`demo-tab-${t}-content`);
+        if (t === tab) {
+          btn.className = 'demo-tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl font-medium transition flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm';
+          content.classList.remove('hidden');
+        } else {
+          btn.className = 'demo-tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl font-medium transition flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-slate-900';
+          content.classList.add('hidden');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    // ================= BSS WAVEFORM RENDERER =================
+    let bssRunning = true;
+    let bssPhase = 0;
+    function renderBssCanvases() {
+      const mixedC = document.getElementById('bss-mixed-canvas');
+      const s1C = document.getElementById('bss-s1-canvas');
+      const s2C = document.getElementById('bss-s2-canvas');
+      if (!mixedC || !s1C || !s2C) return;
+
+      const mCtx = mixedC.getContext('2d');
+      const s1Ctx = s1C.getContext('2d');
+      const s2Ctx = s2C.getContext('2d');
+
+      [mixedC, s1C, s2C].forEach(c => {
+        if (c.width !== c.clientWidth) {
+          c.width = c.clientWidth;
+          c.height = c.clientHeight;
+        }
+      });
+
+      const w = mixedC.width;
+      const h = mixedC.height;
+
+      // Draw Mixed
+      mCtx.clearRect(0, 0, w, h);
+      mCtx.beginPath();
+      mCtx.strokeStyle = '#f87171';
+      mCtx.lineWidth = 2;
+      for (let x = 0; x < w; x++) {
+        const t = (x / w) * 10 + bssPhase;
+        const y = (h / 2) + Math.sin(t * 1.5) * 18 + Math.cos(t * 4.2) * 12 + (Math.random() - 0.5) * 4;
+        if (x === 0) mCtx.moveTo(x, y);
+        else mCtx.lineTo(x, y);
+      }
+      mCtx.stroke();
+
+      // Draw S1 (Voice)
+      s1Ctx.clearRect(0, 0, w, h);
+      s1Ctx.beginPath();
+      s1Ctx.strokeStyle = '#22d3ee';
+      s1Ctx.lineWidth = 2;
+      for (let x = 0; x < w; x++) {
+        const t = (x / w) * 10 + bssPhase;
+        const y = (h / 2) + Math.sin(t * 1.5) * 22;
+        if (x === 0) s1Ctx.moveTo(x, y);
+        else s1Ctx.lineTo(x, y);
+      }
+      s1Ctx.stroke();
+
+      // Draw S2 (Background)
+      s2Ctx.clearRect(0, 0, w, h);
+      s2Ctx.beginPath();
+      s2Ctx.strokeStyle = '#c084fc';
+      s2Ctx.lineWidth = 2;
+      for (let x = 0; x < w; x++) {
+        const t = (x / w) * 10 + bssPhase;
+        const y = (h / 2) + Math.cos(t * 4.2) * 16;
+        if (x === 0) s2Ctx.moveTo(x, y);
+        else s2Ctx.lineTo(x, y);
+      }
+      s2Ctx.stroke();
+
+      if (bssRunning) {
+        bssPhase += 0.05;
+      }
+      requestAnimationFrame(renderBssCanvases);
+    }
+    renderBssCanvases();
+
+    function toggleBssSimulation() {
+      bssRunning = !bssRunning;
+      const text = document.getElementById('bss-play-text');
+      const icon = document.getElementById('bss-play-icon');
+      if (bssRunning) {
+        soundEngine.playSuccess();
+        text.textContent = 'Pause Simulation';
+        icon.setAttribute('data-lucide', 'pause');
+        showToast('FastICA Unmixing Matrix Active (Live Audio Synthesis)');
+      } else {
+        soundEngine.playClick();
+        text.textContent = 'Resume Simulation';
+        icon.setAttribute('data-lucide', 'play');
+      }
+      lucide.createIcons();
+    }
+
+    // ================= BNY SELF-HEALING SIMULATOR =================
+    function triggerSimulatedIncident() {
+      soundEngine.playAlert();
+      const consoleEl = document.getElementById('bny-log-console');
+      const time = new Date().toISOString().substring(11, 23);
+      
+      consoleEl.innerHTML += `
+        <div class="text-red-400 font-bold">[${time}] [ALERT: DEADLOCK_DETECTED] Microservice Pod 'trade-settlement-node-7' unresponsive. Cascading queue latency > 820ms!</div>
+        <div class="text-yellow-400">[${time}] [ES-INGEST] Semantic clustering: 142 error traces match pattern 'OracleDB connection pool exhausted'.</div>
+        <div class="text-purple-300">[${time}] [LANGCHAIN4J] Synthesizing remediation plan: Isolate node, scale connection pool to 256, execute warm restart.</div>
+      `;
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+
+      document.getElementById('bny-stage-1').className = 'text-xs font-mono font-bold text-red-400 animate-pulse';
+      document.getElementById('bny-stage-1').textContent = 'ANOMALY DETECTED (503)';
+      document.getElementById('bny-stage-2').className = 'text-xs font-mono font-bold text-yellow-400 animate-pulse';
+      document.getElementById('bny-stage-2').textContent = 'INFERRING RCA...';
+      
+      showToast('Incident Injected! Click "Auto-Heal System" to trigger autonomous recovery.');
+    }
+
+    function runAutoHealWorkflow() {
+      soundEngine.playSuccess();
+      const consoleEl = document.getElementById('bny-log-console');
+      const time = new Date().toISOString().substring(11, 23);
+
+      consoleEl.innerHTML += `
+        <div class="text-cyan-400">[${time}] [MAKER-CHECKER] Confidence score calculated: 98.7% (Threshold > 95.0%). Automated approval granted.</div>
+        <div class="text-emerald-300">[${time}] [AUTONOMOUS-FIX] Applying patch: DB connection pool resized -> Pod restarted cleanly -> Latency normalized to 14ms.</div>
+        <div class="text-emerald-400 font-bold">[${time}] [STATUS: RECOVERED] System fully operational. Zero human intervention needed.</div>
+      `;
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+
+      document.getElementById('bny-stage-1').className = 'text-xs font-mono font-bold text-emerald-400';
+      document.getElementById('bny-stage-1').textContent = 'Elasticsearch Log Monitor (Healthy)';
+      document.getElementById('bny-stage-2').className = 'text-xs font-mono font-bold text-purple-300';
+      document.getElementById('bny-stage-2').textContent = 'RCA Model: Validated';
+      document.getElementById('bny-stage-3').className = 'text-xs font-mono font-bold text-cyan-300';
+      document.getElementById('bny-stage-3').textContent = 'Confidence: 98.7% ✓';
+      document.getElementById('bny-stage-4').className = 'text-xs font-mono font-bold text-emerald-400';
+      document.getElementById('bny-stage-4').textContent = 'Automated Patch Deployed ✓';
+
+      showToast('BNY Auto-Fix Pipeline executed with 98.7% confidence!');
+    }
+
+    // ================= SPEAKER RECOGNITION LIVE STREAM =================
+    let speakerPhase = 0;
+    function renderSpeakerCanvas() {
+      const sCanvas = document.getElementById('speaker-audio-canvas');
+      if (!sCanvas) return;
+      if (sCanvas.width !== sCanvas.clientWidth) {
+        sCanvas.width = sCanvas.clientWidth;
+        sCanvas.height = sCanvas.clientHeight;
+      }
+      const sCtx = sCanvas.getContext('2d');
+      const w = sCanvas.width;
+      const h = sCanvas.height;
+
+      sCtx.clearRect(0, 0, w, h);
+      sCtx.beginPath();
+      sCtx.strokeStyle = '#38bdf8';
+      sCtx.lineWidth = 2;
+
+      for (let x = 0; x < w; x++) {
+        const t = (x / w) * 14 + speakerPhase;
+        const y = (h / 2) + Math.sin(t * 2) * (h / 3) * Math.sin(t * 0.4);
+        if (x === 0) sCtx.moveTo(x, y);
+        else sCtx.lineTo(x, y);
+      }
+      sCtx.stroke();
+      speakerPhase += 0.08;
+      requestAnimationFrame(renderSpeakerCanvas);
+    }
+    renderSpeakerCanvas();
+
+    function testSpeakerMatch(type) {
+      soundEngine.playClick();
+      const scoreText = document.getElementById('similarity-score-text');
+      const verdict = document.getElementById('similarity-verdict');
+      const bar = document.getElementById('similarity-score-bar');
+      const raw = document.getElementById('cosine-raw-val');
+
+      if (type === 'kritika') {
+        soundEngine.playSuccess();
+        scoreText.textContent = '97.2%';
+        verdict.textContent = '✓ VERIFIED: KRITIKA JAIN';
+        verdict.className = 'text-xs font-mono text-emerald-400 font-semibold mb-1';
+        bar.style.width = '97.2%';
+        bar.className = 'h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-500';
+        raw.textContent = '0.9842';
+        showToast('Speaker Verified: Kritika Jain (Cosine Match: 0.9842)');
+      } else {
+        soundEngine.playAlert();
+        scoreText.textContent = '42.1%';
+        verdict.textContent = '✗ UNKNOWN SPEAKER (NO MATCH)';
+        verdict.className = 'text-xs font-mono text-red-400 font-semibold mb-1';
+        bar.style.width = '42.1%';
+        bar.className = 'h-full bg-red-500 transition-all duration-500';
+        raw.textContent = '0.4210';
+        showToast('Unknown Speaker: Below 0.8500 confidence threshold.');
+      }
+    }
+
+    // ================= SSO IITJ & RBAC LOGIC =================
+    const roleProfiles = {
+      admin: {
+        sub: "kritika.jain@iitj.ac.in",
+        name: "Kritika Jain",
+        institute: "Indian Institute of Technology, Jodhpur",
+        roles: ["CORE_DEVELOPER", "DEVLUP_LEAD", "SYSTEM_ADMIN"],
+        permissions: ["iitj:portal:read", "iitj:apps:write", "iitj:oauth:manage"],
+        exp: 1790000000
+      },
+      student_rep: {
+        sub: "kritika.jain@iitj.ac.in",
+        name: "Kritika Jain",
+        institute: "Indian Institute of Technology, Jodhpur",
+        roles: ["STUDENT_REP_BAI", "STUDENT_GUIDE_SWC"],
+        permissions: ["iitj:bai:review", "iitj:academic:feedback", "iitj:portal:read"],
+        exp: 1790000000
+      },
+      student: {
+        sub: "kritika.jain@iitj.ac.in",
+        name: "Kritika Jain",
+        institute: "Indian Institute of Technology, Jodhpur",
+        roles: ["UG_STUDENT_EE"],
+        permissions: ["iitj:courses:view", "iitj:grades:read", "iitj:portal:read"],
+        exp: 1790000000
+      }
+    };
+
+    function updateJwtPayload(role) {
+      soundEngine.playClick();
+      const profile = roleProfiles[role] || roleProfiles.admin;
+      document.getElementById('jwt-decoded-json').textContent = JSON.stringify(profile, null, 2);
+      document.getElementById('jwt-payload-encoded').textContent = btoa(JSON.stringify(profile)).replace(/=/g, '');
+      showToast(`JWT RBAC Claims updated to: ${role.toUpperCase()}`);
+    }
+
+    // ================= PROJECT FILTER =================
+    function filterProjects(category) {
+      soundEngine.playClick();
+      document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === category) {
+          btn.className = 'proj-filter-btn px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 font-semibold';
+        } else {
+          btn.className = 'proj-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white';
+        }
+      });
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        const cat = card.getAttribute('data-category');
+        if (category === 'all' || cat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // ================= INTERACTIVE TERMINAL / CLI =================
+    const terminalModal = document.getElementById('terminal-modal');
+    const terminalInput = document.getElementById('terminal-cli-input');
+    const terminalOutput = document.getElementById('terminal-output');
+
+    function openTerminal() {
+      soundEngine.playSuccess();
+      terminalModal.classList.remove('hidden');
+      terminalModal.classList.add('flex');
+      terminalInput.focus();
+    }
+    function closeTerminal() {
+      soundEngine.playClick();
+      terminalModal.classList.add('hidden');
+      terminalModal.classList.remove('flex');
+    }
+    function minimizeTerminal() {
+      closeTerminal();
+    }
+    function maximizeTerminal() {
+      showToast('Terminal maximized to full window.');
+    }
+
+    document.getElementById('terminal-fab-btn').addEventListener('click', openTerminal);
+    document.getElementById('nav-terminal-btn').addEventListener('click', openTerminal);
+    document.getElementById('hero-terminal-trigger').addEventListener('click', openTerminal);
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.key === '`' || e.key === '~' || (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA')) && terminalModal.classList.contains('hidden')) {
+        e.preventDefault();
+        openTerminal();
+      } else if (e.key === 'Escape' && !terminalModal.classList.contains('hidden')) {
+        closeTerminal();
+      }
+    });
+
+    terminalInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const cmd = terminalInput.value.trim();
+        if (!cmd) return;
+        soundEngine.playClick();
+        executeTerminalCommand(cmd);
+        terminalInput.value = '';
+      }
+    });
+
+    function executeTerminalCommand(cmd) {
+      const lower = cmd.toLowerCase();
+      let response = '';
+
+      terminalOutput.innerHTML += `<div class="flex items-center gap-2 text-cyan-400 font-bold"><span class="text-slate-500">></span> <span>${escapeHtml(cmd)}</span></div>`;
+
+      switch (lower) {
+        case 'help':
+          response = `
+            <div class="text-slate-300 space-y-1">
+              <div><span class="text-yellow-300 font-bold">whoami</span>       - Display engineer identity & overview</div>
+              <div><span class="text-yellow-300 font-bold">skills</span>       - List technical skill matrix</div>
+              <div><span class="text-yellow-300 font-bold">exp</span>          - List industrial internships (BNY, Digital Alpha)</div>
+              <div><span class="text-yellow-300 font-bold">projects</span>     - List key ML, Audio & Distributed projects</div>
+              <div><span class="text-yellow-300 font-bold">education</span>    - IIT Jodhpur academic focus & coursework</div>
+              <div><span class="text-yellow-300 font-bold">por</span>          - Leadership roles (DevlUp Labs, Prometeo, BAI)</div>
+              <div><span class="text-yellow-300 font-bold">demos</span>        - Jump to interactive live technology simulator</div>
+              <div><span class="text-yellow-300 font-bold">contact</span>      - Show direct contact channels & email</div>
+              <div><span class="text-yellow-300 font-bold">matrix</span>       - Trigger cyber matrix rain sequence</div>
+              <div><span class="text-yellow-300 font-bold">clear</span>        - Clear terminal history</div>
+              <div><span class="text-yellow-300 font-bold">exit</span>         - Close terminal window</div>
+            </div>
+          `;
+          break;
+
+        case 'whoami':
+          response = `<div class="text-cyan-300 font-medium">Kritika Jain | B.Tech EE @ IIT Jodhpur | Incoming SDE Intern @ BNY (Summer 2026) | Specialized in AI Autonomous Recovery & Audio ML.</div>`;
+          break;
+
+        case 'skills':
+          response = `
+            <div class="text-slate-300">
+              <span class="text-cyan-400 font-bold">Languages:</span> C++, Java 21, Python, TypeScript, JavaScript, SQL<br/>
+              <span class="text-purple-400 font-bold">Backend:</span> Spring Boot, FastAPI, Django REST, Node.js, WebSockets<br/>
+              <span class="text-emerald-400 font-bold">ML & Audio:</span> LangChain4j, NumPy, Soundfile, FastICA, CNN Embeddings<br/>
+              <span class="text-blue-400 font-bold">DevOps & DBs:</span> Docker, PostgreSQL, Oracle, Elasticsearch, Git, OAuth2
+            </div>
+          `;
+          break;
+
+        case 'exp':
+          response = `
+            <div class="space-y-2 text-slate-300">
+              <div><strong class="text-white">1. BNY (Summer Intern 2026)</strong>: SDE Intern | Java 21, Spring Boot, LangChain4j, Elasticsearch, OAuth2. Engineered autonomous self-healing platform with 95% confidence auto-fix threshold.</div>
+              <div><strong class="text-white">2. Digital Alpha Platforms (Aug-Dec 2025)</strong>: Full Stack Engineer Intern | Django, React, TypeScript, Docker. Engineered HubSpot sync pipelines with Nango & Zod.</div>
+            </div>
+          `;
+          break;
+
+        case 'projects':
+          response = `
+            <div class="space-y-1 text-slate-300">
+              <div>• <strong class="text-cyan-400">Blind Source Separation:</strong> Real-time audio waveform unmixing using FastICA & FastAPI.</div>
+              <div>• <strong class="text-purple-400">SSO IITJ & JWT:</strong> Centralized OAuth2/OpenID authentication with RBAC.</div>
+              <div>• <strong class="text-emerald-400">Speaker Recognition:</strong> CNN audio embedding classifier over WebSockets.</div>
+            </div>
+          `;
+          break;
+
+        case 'education':
+          response = `
+            <div class="text-slate-300">
+              <span class="text-white font-bold">IIT Jodhpur:</span> B.Tech in Electrical Engineering (2023 - Present)<br/>
+              <span class="text-slate-400">Focus Areas: Digital Systems, Statistical Signal Processing, Distributed Architectures & ML.</span>
+            </div>
+          `;
+          break;
+
+        case 'por':
+          response = `
+            <div class="text-slate-300">
+              • Core Member @ DevlUp Labs (Open Source IIT Jodhpur)<br/>
+              • Assistant Head in Web Development @ Prometeo '25<br/>
+              • Student Representative (UG 1st Year) @ BAI IIT Jodhpur<br/>
+              • Student Guide (UG 2nd Year) @ SWC IIT Jodhpur
+            </div>
+          `;
+          break;
+
+        case 'demos':
+          closeTerminal();
+          document.querySelector('#demos').scrollIntoView({ behavior: 'smooth' });
+          response = `<div class="text-cyan-300">Navigating to Live Tech Lab...</div>`;
+          break;
+
+        case 'contact':
+          response = `
+            <div class="text-slate-300">
+              Email: <a href="mailto:kriti202jain@gmail.com" class="text-cyan-400 underline">kriti202jain@gmail.com</a><br/>
+              LinkedIn: <a href="https://linkedin.com/in/kritika-jain" target="_blank" class="text-blue-400 underline">linkedin.com/in/kritika-jain</a><br/>
+              GitHub: <a href="https://github.com/Kritikaj2005" target="_blank" class="text-emerald-400 underline">github.com/Kritikaj2005</a>
+            </div>
+          `;
+          break;
+
+        case 'clear':
+          terminalOutput.innerHTML = '';
+          return;
+
+        case 'matrix':
+          response = `<div class="text-emerald-400 font-mono animate-pulse">01001011 01010010 01001001 01010100 01001001 01001011 01000001<br/>>> ACCESS GRANTED: Quantum Neural Core Engaged.</div>`;
+          break;
+
+        case 'exit':
+          closeTerminal();
+          return;
+
+        default:
+          response = `<div class="text-red-400">Command not recognized: '${escapeHtml(cmd)}'. Type <span class="text-yellow-300 font-bold">'help'</span> for manual.</div>`;
+          break;
+      }
+
+      terminalOutput.innerHTML += response;
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // ================= TOAST NOTIFICATION =================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-[-100px]', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3500);
+    }
+
+    function copyToClipboard(text, msg) {
+      soundEngine.playSuccess();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(msg);
+      });
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      soundEngine.playSuccess();
+      const name = document.getElementById('contact-name').value;
+      const email = document.getElementById('contact-email').value;
+      const subject = document.getElementById('contact-subject').value;
+      const message = document.getElementById('contact-message').value;
+
+      const mailtoUrl = `mailto:kriti202jain@gmail.com?subject=${encodeURIComponent(subject + ' - From ' + name)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
+      window.open(mailtoUrl, '_blank');
+      showToast('Dispatch initiated via mailto client!');
+    }
+
+    // Mobile Navigation toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      soundEngine.playClick();
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+  </script>
+</body>
+</html>
