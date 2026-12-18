@@ -7,7 +7,7 @@ B.Tech in Electrical Engineering @ **Indian Institute of Technology, Jodhpur** (
 
 [![GitHub](https://img.shields.io/badge/GitHub-Kritikaj2005-181717?style=for-the-badge&logo=github)](https://github.com/Kritikaj2005)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Kritika_Jain-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/kritika-jain)
-[![Live Demo](https://img.shields.io/badge/Live_Portfolio-Visit-00D8FF?style=for-the-badge&logo=vercel&logoColor=black)](#)
+[![Live Demo](https://img.shields.io/badge/Live_Portfolio-Visit-00D8FF?style=for-the-badge&logo=vercel&logoColor=black)](https://sdeportfolio-neon.vercel.app/)
 
 </div>
 
