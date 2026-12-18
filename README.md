@@ -1,12 +1,9 @@
-# ⚡ Kritika Jain — Animated Technology-Driven Portfolio
 
-> **Software Development Engineer | AI Systems & Signal Processing Researcher**  
+> **Software Development Engineer | Full-stack Developer**  
 > B.Tech in Electrical Engineering @ **Indian Institute of Technology, Jodhpur**  
-> Incoming SDE Intern @ **BNY** (Summer 2026) | Ex-Full Stack Intern @ **Digital Alpha Platforms**
 
 ---
 
-## 🔄 Instant Live Auto-Reload (Whenever Code Changes)
 
 ### 🖱️ Method 1: 1-Click Auto-Reload Launcher (Easiest)
 Simply double-click **`start-live-reload.bat`** in your portfolio folder:
@@ -35,23 +32,21 @@ If you are editing in VS Code:
 
 ---
 
-## 🌟 Key Architecture & Features
+## Tech Stack
 
-### 1. 🎛️ Live Interactive Tech Lab & Simulators
-- **Blind Source Separation (FastICA):** Interactive audio waveform decomposition simulator.
-- **BNY Autonomous AI Self-Healing Simulator:** Real-time production log stream with automated error detection, RCA, and auto-fix execution.
-- **Speaker Recognition Neural Classifier:** WebSocket audio streaming simulation with CNN embeddings and cosine similarity.
-- **SSO IITJ & RBAC Token Inspector:** Cryptographic JWT decoder and role claims explorer.
+- React
+- Java 21
+- Spring Boot
+- LangChain4j
+- FastAPI
+- Python
+- Tailwind CSS
 
-### 2. 💻 Interactive Hacker Terminal / CLI (`~/`)
-- Press **`~`** or **`/`** to open the terminal.
-- Commands: `whoami`, `skills`, `exp`, `projects`, `education`, `por`, `demos`, `contact`, `matrix`, `clear`, `exit`.
+## Run Locally
 
-### 3. 🔊 Web Audio API Synthesizer
-- Procedural sound effects synthesized entirely in the browser (zero audio assets).
-
-### 4. 🌌 Dynamic Particle Mesh & Glassmorphic HUD
-- HTML5 Canvas particle constellation reacting to cursor movements.
+```bash
+npm install
+npm run dev
 
 ---
 
