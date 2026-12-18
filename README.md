@@ -1,53 +1,60 @@
+<div align="center">
 
-> **Software Development Engineer | Full-stack Developer**  
-> B.Tech in Electrical Engineering @ **Indian Institute of Technology, Jodhpur**  
+# Kritika Jain — Developer Portfolio
 
----
+**Full-Stack & AI Developer**  
+B.Tech in Electrical Engineering @ **Indian Institute of Technology, Jodhpur** ('27)
 
+[![GitHub](https://img.shields.io/badge/GitHub-Kritikaj2005-181717?style=for-the-badge&logo=github)](https://github.com/Kritikaj2005)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Kritika_Jain-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/kritika-jain)
+[![Live Demo](https://img.shields.io/badge/Live_Portfolio-Visit-00D8FF?style=for-the-badge&logo=vercel&logoColor=black)](#)
 
-### 🖱️ Method 1: 1-Click Auto-Reload Launcher (Easiest)
-Simply double-click **`start-live-reload.bat`** in your portfolio folder:
-```text
-C:\Users\kriti\Downloads\btp\portfolio\start-live-reload.bat
-```
-* It will automatically launch the live server and open **`http://localhost:3000`** in your browser.
-* **Whenever you save changes in any code file** (`index.html`, `src/App.jsx`, `src/components/*`), the browser will **instantly update and reload automatically in real time**!
+</div>
 
 ---
 
-### 💻 Method 2: Via Terminal / PowerShell
-```powershell
-cd C:\Users\kriti\Downloads\btp\portfolio
-npm install
-npm run dev
-```
+## About
 
----
+An interactive, dark-themed personal portfolio showcasing my work across **full-stack web development**, **backend engineering**, and **AI-driven workflows**. Designed with a minimal bento-style layout, glassmorphism accents, and an interactive CLI terminal.
 
-### 🌐 Method 3: VS Code "Live Server"
-If you are editing in VS Code:
-1. Install the **Live Server** extension (`ritwickdey.liveserver`).
-2. Right-click `index.html` and click **"Open with Live Server"**.
-3. Every time you save with `Ctrl + S`, the browser will automatically reload.
 
 ---
 
 ## Tech Stack
 
-- React
-- Java 21
-- Spring Boot
-- LangChain4j
-- FastAPI
-- Python
-- Tailwind CSS
-
-## Run Locally
-
-```bash
-npm install
-npm run dev
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React, TypeScript, Tailwind CSS |
+| **Backend** | Java 21, Spring Boot, FastAPI, Django |
+| **AI & Data** | LangChain4j, Python ML, SQL, Elasticsearch |
+| **Tools & Auth** | Docker, OAuth2 / JWT, Git |
 
 ---
 
-Designed with ❤️ for **Kritika Jain** • IIT Jodhpur.
+## Project Structure
+
+```text
+sde_portfolio/
+├── public/
+├── src/
+│   ├── components/
+│   │   └── Hero.jsx
+│   ├── utils/
+│   │   └── sound.js
+│   └── App.jsx
+├── .gitignore
+├── index.html
+├── package.json
+└── README.md
+
+ ## Run Locally
+1.Clone the repository
+git clone [https://github.com/Kritikaj2005/sde_portfolio.git](https://github.com/Kritikaj2005/sde_portfolio.git)
+cd sde_portfolio
+
+2.Install dependencies
+npm install
+
+3.Start the development server
+npm run dev
+Open the local URL shown in your terminal (typically http://localhost:5173 or http://localhost:3000).
